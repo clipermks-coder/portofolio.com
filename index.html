@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wahyudin | Portofolio</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: #fff;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e1a3a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 5px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #3b82f6;
+            box-shadow: 0 0 20px rgba(59, 130, 246, 0.5), 0 20px 40px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #fff, #3b82f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .header .tagline {
+            font-size: 1.2rem;
+            color: #ccc;
+            margin-bottom: 20px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .social-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 50px;
+            color: #fff;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+
+        .social-btn:hover {
+            transform: translateY(-3px);
+            background: rgba(59, 130, 246, 0.2);
+            border-color: #3b82f6;
+        }
+
+        .floating-donation {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            border-radius: 28px;
+            padding: 20px 30px;
+            margin: 30px auto 40px;
+            max-width: 500px;
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .donation-header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .donation-header i {
+            font-size: 1.8rem;
+            color: #3b82f6;
+        }
+
+        .donation-header h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+        }
+
+        .donate-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border: none;
+            padding: 12px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0 15px;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+        }
+
+        .donate-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .donors-list {
+            margin-top: 15px;
+            text-align: left;
+            border-top: 1px solid rgba(59, 130, 246, 0.4);
+            padding-top: 15px;
+        }
+
+        .donors-title {
+            font-size: 0.8rem;
+            color: #aaa;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .donor-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.85rem;
+            padding: 5px 0;
+            color: #ddd;
+        }
+
+        .donor-name {
+            font-weight: 500;
+        }
+
+        .donor-amount {
+            color: #3b82f6;
+            font-size: 0.75rem;
+        }
+
+        .donor-dot {
+            width: 6px;
+            height: 6px;
+            background: #3b82f6;
+            border-radius: 50%;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 40px;
+            margin-bottom: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60%;
+            height: 3px;
+            background: linear-gradient(90deg, #3b82f6, transparent);
+            border-radius: 3px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, 
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 16px;
+            color: #fff;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #3b82f6;
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .submit-qa-btn {
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            border: none;
+            padding: 12px 28px;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 50px;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .submit-qa-btn:hover {
+            transform: scale(1.02);
+        }
+
+        .submit-qa-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            text-decoration: none;
+            color: #fff;
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            background: rgba(59, 130, 246, 0.2);
+            transform: translateX(5px);
+        }
+
+        .contact-item i {
+            font-size: 1.3rem;
+            width: 30px;
+            color: #3b82f6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: rgba(30, 26, 58, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 30px;
+            max-width: 400px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid rgba(59, 130, 246, 0.5);
+        }
+
+        .modal-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: #3b82f6;
+        }
+
+        .qris-img {
+            width: 100%;
+            max-width: 280px;
+            margin: 10px auto;
+            border-radius: 20px;
+            background: white;
+            padding: 15px;
+        }
+
+        .qris-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .close-modal {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(59, 130, 246, 0.5);
+            color: white;
+            padding: 10px 24px;
+            border-radius: 30px;
+            margin-top: 20px;
+            cursor: pointer;
+        }
+
+        .loader {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #3b82f6;
+            animation: spin 0.8s linear infinite;
+            margin: 10px auto;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid rgba(59, 130, 246, 0.3);
+            margin-top: 40px;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #10b981;
+            padding: 12px 24px;
+            border-radius: 50px;
+            color: white;
+            transform: translateX(400px);
+            transition: 0.3s;
+            z-index: 1001;
+            font-size: 0.9rem;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px 15px;
+            }
+            .header h1 {
+                font-size: 2rem;
+            }
+            .section {
+                padding: 25px;
+            }
+            .social-links {
+                flex-direction: column;
+                align-items: center;
+            }
+            .social-btn {
+                width: 80%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="https://cdn.phototourl.com/free/2026-03-24-31c84bdd-4f65-443f-8ede-a17e0227ea72.webp" alt="Wahyudin" class="profile-img">
+            <h1>Wahyudin</h1>
+            <div class="tagline">Content Creator | Digital Storyteller | Social Media Enthusiast</div>
+            
+            <div class="social-links">
+                <a href="https://www.tiktok.com/@waahy30" target="_blank" class="social-btn">
+                    <i class="fab fa-tiktok"></i> TikTok
+                </a>
+                <a href="https://www.instagram.com/waahy21" target="_blank" class="social-btn">
+                    <i class="fab fa-instagram"></i> Instagram
+                </a>
+            </div>
+        </div>
+
+        <div class="floating-donation">
+            <div class="donation-header">
+                <i class="fas fa-hand-holding-heart"></i>
+                <h3>Dukung Karya Saya</h3>
+            </div>
+            <div style="text-align: center;">
+                <button class="donate-btn" id="donateBtn">
+                    <i class="fas fa-qrcode"></i> Donasi via QRIS
+                </button>
+            </div>
+            <div class="donors-list">
+                <div class="donors-title">
+                    <i class="fas fa-heart"></i> Terima kasih untuk para donatur:
+                </div>
+                <div class="donor-item">
+                    <span class="donor-dot"></span>
+                    <span class="donor-name">A***a</span>
+                    <span class="donor-amount">Rp 50.000</span>
+                </div>
+                <div class="donor-item">
+                    <span class="donor-dot"></span>
+                    <span class="donor-name">B**i</span>
+                    <span class="donor-amount">Rp 100.000</span>
+                </div>
+                <div class="donor-item">
+                    <span class="donor-dot"></span>
+                    <span class="donor-name">R***d</span>
+                    <span class="donor-amount">Rp 25.000</span>
+                </div>
+                <div class="donor-item">
+                    <span class="donor-dot"></span>
+                    <span class="donor-name">S***h</span>
+                    <span class="donor-amount">Rp 75.000</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Kirim Pertanyaan -->
+        <div class="section">
+            <h2 class="section-title">Kirim Pertanyaan</h2>
+            
+            <form id="questionForm">
+                <div class="form-group">
+                    <input type="text" id="questionerName" name="name" placeholder="Nama Anda (opsional)" maxlength="50">
+                </div>
+                <div class="form-group">
+                    <textarea id="questionText" name="question" placeholder="Tulis pertanyaan Anda di sini..."></textarea>
+                </div>
+                <button type="submit" class="submit-qa-btn" id="submitQuestionBtn">
+                    <i class="fas fa-paper-plane"></i> Kirim Pertanyaan
+                </button>
+            </form>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Hubungi Saya</h2>
+            <div class="contact-info">
+                <a href="https://www.instagram.com/waahy21" target="_blank" class="contact-item">
+                    <i class="fab fa-instagram"></i>
+                    <span>@waahy21</span>
+                </a>
+                <a href="https://www.tiktok.com/@waahy30" target="_blank" class="contact-item">
+                    <i class="fab fa-tiktok"></i>
+                    <span>@waahy30</span>
+                </a>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>&copy; 2026 Wahyudin. Dibuat dengan <i class="fas fa-heart" style="color: #3b82f6;"></i> untuk berkarya</p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast">✅ Pertanyaan berhasil dikirim!</div>
+
+    <div id="qrisModal" class="modal">
+        <div class="modal-content">
+            <div id="loadingState">
+                <div class="loader"></div>
+                <div class="loading-text">Memproses...</div>
+            </div>
+            <div id="qrisState" style="display: none;">
+                <h3>Scan QRIS</h3>
+                <div class="qris-img">
+                    <img src="https://cdn.phototourl.com/free/2026-03-24-fb81c78b-4ae5-431e-921b-f26f886d5223.jpg" alt="QRIS">
+                </div>
+                <button class="close-modal" id="closeModalBtn">Tutup</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== FORMSPREE CONFIG ==========
+        // Endpoint baru sudah diganti!
+        const FORMSPREE_URL = "https://formspree.io/f/xdapnkwy";
+        
+        // ========== QRIS DONASI ==========
+        const donateBtn = document.getElementById('donateBtn');
+        const modal = document.getElementById('qrisModal');
+        const loadingState = document.getElementById('loadingState');
+        const qrisState = document.getElementById('qrisState');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+
+        donateBtn.addEventListener('click', () => {
+            loadingState.style.display = 'block';
+            qrisState.style.display = 'none';
+            modal.classList.add('show');
+            setTimeout(() => {
+                loadingState.style.display = 'none';
+                qrisState.style.display = 'block';
+            }, 1500);
+        });
+
+        closeModalBtn.addEventListener('click', () => {
+            modal.classList.remove('show');
+        });
+
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('show');
+        });
+
+        // ========== KIRIM PERTANYAAN KE EMAIL ==========
+        
+        function showToast(message, isError = false) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.style.background = isError ? '#ef4444' : '#10b981';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        async function submitQuestion(e) {
+            e.preventDefault();
+            
+            const nameInput = document.getElementById('questionerName');
+            const questionInput = document.getElementById('questionText');
+            
+            const name = nameInput.value.trim() || "Anonim";
+            const question = questionInput.value.trim();
+            
+            if (!question) {
+                showToast('Pertanyaan tidak boleh kosong!', true);
+                return;
+            }
+            
+            if (question.length < 5) {
+                showToast('Pertanyaan minimal 5 karakter', true);
+                return;
+            }
+            
+            const submitBtn = document.getElementById('submitQuestionBtn');
+            const originalText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-pulse"></i> Mengirim...';
+            submitBtn.disabled = true;
+            
+            try {
+                const formData = new FormData();
+                formData.append('name', name);
+                formData.append('question', question);
+                formData.append('_subject', `Pertanyaan Baru dari ${name}`);
+                
+                const response = await fetch(FORMSPREE_URL, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+                
+                if (response.ok) {
+                    nameInput.value = '';
+                    questionInput.value = '';
+                    showToast('✅ Pertanyaan berhasil dikirim!');
+                } else {
+                    throw new Error('Gagal mengirim');
+                }
+                
+            } catch (error) {
+                console.error(error);
+                showToast('Gagal mengirim, coba lagi!', true);
+            } finally {
+                submitBtn.innerHTML = originalText;
+                submitBtn.disabled = false;
+            }
+        }
+        
+        const form = document.getElementById('questionForm');
+        form.addEventListener('submit', submitQuestion);
+        
+        const questionTextarea = document.getElementById('questionText');
+        questionTextarea.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+                e.preventDefault();
+                submitQuestion(e);
+            }
+        });
+    </script>
+</body>
+</html>
